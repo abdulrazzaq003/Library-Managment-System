@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Library{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="card shadow-lg p-5" style="width: 420px; border-radius: 20px; background: linear-gradient(135deg, #ffffff, #e6f0ff);">
+        <h2 class="text-center mb-2 fw-bold" style="color: #2575fc;">Welcome Back</h2>
+        <p class="text-center text-muted mb-4">Login to access the Library</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Username</label>
+                <input type="text" name="username" class="form-control rounded-pill shadow-sm" placeholder="Enter username" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Password</label>
+                <input type="password" name="password" class="form-control rounded-pill shadow-sm" placeholder="Enter password" required>
+            </div>
+
+            <button type="submit" class="btn w-100 fw-bold shadow-sm" style="background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%); border: none; transition: all 0.3s;">
+                Login
+            </button>
+        </form>
+
+        <p class="text-center mt-4">
+            Don't have an account?  
+            <a href="{% url 'signup' %}" class="text-decoration-none fw-bold" style="color: #2575fc;">Create one</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
